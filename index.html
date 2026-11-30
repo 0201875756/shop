@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🛍️ فروشگاه من</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(135deg, #ffeef8 0%, #e8f0ff 50%, #e6fff5 100%);
+      min-height: 100vh; color: #222; padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(90deg, #ff6b9d, #c44dff, #4d8bff);
+      color: white; padding: 18px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(196,77,255,0.3);
+      position: sticky; top: 0; z-index: 50;
+    }
+    header h1 { font-size: 22px; }
+    button { cursor: pointer; font-size: 14px; font-family: inherit; transition: 0.2s; }
+    .btn {
+      border: 0; padding: 11px 16px; border-radius: 12px;
+      color: white; font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .btn-blue  { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .btn-pink  { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .btn-gray  { background: linear-gradient(135deg, #94a3b8, #64748b); }
+
+    .container { max-width: 1100px; margin: 26px auto; padding: 0 16px; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white; border-radius: 20px; padding: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+      display: flex; flex-direction: column;
+      transition: 0.3s; border: 2px solid transparent;
+      position: relative; overflow: hidden;
+      animation: fadeInUp 0.4s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; top: 0; right: 0; left: 0; height: 6px;
+      background: linear-gradient(90deg, #ff6b9d, #c44dff, #4d8bff, #22c55e);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(196,77,255,0.18);
+      border-color: #ffd1e8;
+    }
+    .card img {
+      width: 100%; height: 150px; object-fit: cover;
+      border-radius: 14px; background: #f1f5f9;
+    }
+    .no-image {
+      width: 100%; height: 150px; border-radius: 14px;
+      background: linear-gradient(135deg, #fce7f3, #e0e7ff, #d1fae5);
+      color: #a78bfa; font-size: 13px; font-weight: bold;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 4px;
+    }
+    .no-image span { font-size: 32px; }
+    .card h3 { margin: 14px 0 8px; font-size: 16px; color: #1e293b; line-height: 1.4; min-height: 44px; }
+    .card .desc { font-size: 12px; color: #64748b; margin-bottom: 10px; flex: 1; line-height: 1.6; }
+    .price { color: #059669; font-weight: bold; font-size: 17px; margin-bottom: 12px; }
+    .card .btn { width: 100%; padding: 12px; }
+
+    #cart-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15,23,42,0.45); z-index: 150;
+      backdrop-filter: blur(3px);
+    }
+    #cart-overlay.show { display: block; }
+    #cart-panel {
+      position: fixed; top: 0; left: 0; width: 380px; max-width: 92%;
+      height: 100vh; background: white;
+      box-shadow: 2px 0 30px rgba(0,0,0,0.25);
+      transform: translateX(-100%); transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+      padding: 22px; overflow-y: auto; z-index: 200;
+      display: flex; flex-direction: column;
+    }
+    #cart-panel.open { transform: translateX(0); }
+    #cart-panel h2 { margin-bottom: 16px; font-size: 20px; color: #c44dff; }
+    .cart-item { border-bottom: 1px dashed #e2e8f0; padding: 12px 0; font-size: 14px; }
+    .cart-item strong { color: #1e293b; }
+    .cart-item .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+    .qty-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 0;
+      background: #f1f5f9; font-size: 16px; font-weight: bold; color: #475569;
+    }
+    .qty-btn:hover { background: #e2e8f0; }
+    .remove-btn { border: 0; background: #fee2e2; color: #dc2626; padding: 6px 12px; border-radius: 8px; font-size: 12px; }
+    .remove-btn:hover { background: #fecaca; }
+    .total {
+      margin-top: 18px; padding-top: 18px; border-top: 2px solid #f1f5f9;
+      font-weight: bold; font-size: 18px; color: #059669;
+      display: flex; justify-content: space-between;
+    }
+    .empty-msg { text-align: center; color: #94a3b8; padding: 40px 0; font-size: 14px; }
+    .empty-msg .icon { font-size: 48px; display: block; margin-bottom: 8px; }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 16px; }
+      header h1 { font-size: 17px; }
+      .btn { padding: 9px 12px; font-size: 13px; }
+      .products { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+      .card h3 { font-size: 14px; min-height: auto; }
+      .price { font-size: 15px; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛍️ فروشگاه من</h1>
+  <button class="btn btn-pink" onclick="toggleCart(true)">🛒 سبد (<span id="cart-count">۰</span>)</button>
+</header>
+
+<main class="container" id="shop-view">
+  <div class="products" id="products"></div>
+</main>
+
+<div id="cart-overlay" onclick="toggleCart(false)"></div>
+<aside id="cart-panel">
+  <h2>🛒 سبد خرید</h2>
+  <div id="cart-items" style="flex:1"></div>
+  <div class="total"><span>جمع کل:</span><span id="cart-total">۰ تومان</span></div>
+  <button class="btn btn-green" style="width:100%;margin-top:16px;padding:14px" onclick="checkout()">✅ ثبت سفارش</button>
+  <button class="btn btn-gray" style="width:100%;margin-top:10px" onclick="toggleCart(false)">بستن</button>
+</aside>
+
+<script>
+  const DEFAULT_PRODUCTS = [
+    { id: 1, name: "سفره یکبار مصرف ۱ کیلویی",  price: 180000, desc: "سفره یکبار مصرف بهداشتی، بسته ۱ کیلویی", image: "" },
+    { id: 2, name: "سفره یکبار مصرف ۴۰۰ گرمی", price: 80000,  desc: "سفره یکبار مصرف بهداشتی، بسته ۴۰۰ گرمی", image: "" },
+    { id: 3, name: "کیسه فریزر ۱ کیلویی",      price: 120000, desc: "کیسه فریزر مقاوم، بسته ۱ کیلویی", image: "" },
+    { id: 4, name: "کیسه فریزر نیم کیلویی",    price: 65000,  desc: "کیسه فریزر مقاوم، بسته نیم کیلویی", image: "" },
+    { id: 5, name: "زعفران",                   price: 250000, desc: "زعفران خالص، بسته‌بندی بهداشتی", image: "" },
+    { id: 6, name: "لیوان یکبار مصرف کاغذی",   price: 90000,  desc: "لیوان کاغذی بهداشتی، بسته‌بندی", image: "" }
+  ];
+
+  let products = JSON.parse(localStorage.getItem("products") || "null");
+  if (!products) {
+    products = DEFAULT_PRODUCTS;
+    localStorage.setItem("products", JSON.stringify(products));
+  }
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+  function saveCart() { localStorage.setItem("cart", JSON.stringify(cart)); }
+  const money = n => Number(n).toLocaleString("fa-IR") + " تومان";
+
+  function renderProducts() {
+    const box = document.getElementById("products");
+    if (products.length === 0) {
+      box.innerHTML = `<div class="empty-msg"><span class="icon">📦</span>هنوز محصولی اضافه نشده.</div>`;
+      return;
+    }
+    box.innerHTML = products.map(p => `
+      <div class="card">
+        ${p.image
+          ? `<img src="${p.image}" alt="${p.name}" />`
+          : `<div class="no-image"><span>🛒</span>بدون عکس</div>`}
+        <h3>${p.name}</h3>
+        <div class="desc">${p.desc || ""}</div>
+        <div class="price">${money(p.price)}</div>
+        <button class="btn btn-blue" onclick="addToCart(${p.id})">افزودن به سبد</button>
+      </div>
+    `).join("");
+  }
+
+  function addToCart(id) {
+    const item = cart.find(i => i.id === id);
+    if (item) item.qty++;
+    else cart.push({ id, qty: 1 });
+    saveCart(); renderCart(); toggleCart(true);
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    saveCart(); renderCart();
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(i => i.id !== id);
+    saveCart(); renderCart();
+  }
+
+  function renderCart() {
+    cart = cart.filter(c => products.some(p => p.id === c.id));
+    saveCart();
+    const box = document.getElementById("cart-items");
+    let total = 0, count = 0;
+
+    if (cart.length === 0) {
+      box.innerHTML = `<div class="empty-msg"><span class="icon">🛒</span>سبد خرید خالی است.</div>`;
+    } else {
+      box.innerHTML = cart.map(item => {
+        const p = products.find(x => x.id === item.id);
+        const sum = p.price * item.qty;
+        total += sum; count += item.qty;
+        return `
+          <div class="cart-item">
+            <strong>${p.name}</strong>
+            <div style="font-size:12px;color:#64748b;margin-top:4px">${money(p.price)} × ${item.qty} = <b style="color:#059669">${money(sum)}</b></div>
+            <div class="row">
+              <div style="display:flex;gap:6px;align-items:center">
+                <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
+                <span style="min-width:20px;text-align:center;font-weight:bold">${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+              </div>
+              <button class="remove-btn" onclick="removeItem(${p.id})">🗑 حذف</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    document.getElementById("cart-total").textContent = money(total);
+    document.getElementById("cart-count").textContent = count.toLocaleString("fa-IR");
+  }
+
+  function toggleCart(open) {
+    document.getElementById("cart-panel").classList.toggle("open", open);
+    document.getElementById("cart-overlay").classList.toggle("show", open);
+  }
+
+  function checkout() {
+    if (cart.length === 0) return alert("سبد خرید خالی است.");
+    alert("✅ سفارش ثبت شد!\n(نسخه آزمایشی — بدون پرداخت)");
+    cart = []; saveCart(); renderCart(); toggleCart(false);
+  }
+
+  renderProducts();
+  renderCart();
+</script>
+</body>
+</html>
