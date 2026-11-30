@@ -89,7 +89,6 @@
       position: relative;
       overflow: hidden;
     }
-    /* دایره‌های تزئینی رنگی */
     .hero::before {
       content: '';
       position: absolute; top: -100px; right: -100px;
@@ -148,9 +147,7 @@
       box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
     }
     
-    .feature-icon {
-      padding: 0.85rem; border-radius: 14px; flex-shrink: 0;
-    }
+    .feature-icon { padding: 0.85rem; border-radius: 14px; flex-shrink: 0; }
     .feature-icon svg { width: 24px; height: 24px; }
     
     .fi-emerald { background: #d1fae5; color: var(--emerald); }
@@ -163,9 +160,7 @@
     /* ================== محصولات ================== */
     .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem 5rem; }
     
-    .section-header {
-      display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
-    }
+    .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
     .section-header h2 { 
       font-size: 1.6rem; font-weight: 900; color: var(--indigo-dark);
       display: flex; align-items: center; gap: 0.5rem;
@@ -178,7 +173,7 @@
 
     .products-grid { 
       display: grid; 
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
       gap: 1.5rem; 
     }
     
@@ -192,7 +187,7 @@
     .product-card::before {
       content: ''; position: absolute; top: 0; right: 0; left: 0; height: 4px;
       background: linear-gradient(90deg, var(--indigo), var(--teal), var(--amber));
-      opacity: 0; transition: opacity 0.3s ease;
+      opacity: 0; transition: opacity 0.3s ease; z-index: 2;
     }
     .product-card:hover { 
       transform: translateY(-6px); 
@@ -201,34 +196,40 @@
     }
     .product-card:hover::before { opacity: 1; }
     
+    /* 👇 تغییر اصلی: عکس‌ها طولی (دراز) می‌شوند 👇 */
     .product-img {
-      width: 100%; height: 210px; object-fit: cover;
-      background-color: #f3f4f6; border-bottom: 1px solid var(--border);
+      width: 100%; 
+      aspect-ratio: 4 / 5; /* نسبت ۴ به ۵ یعنی عکس درازتر از عرضش است */
+      object-fit: cover;
+      background-color: #f3f4f6; 
+      border-bottom: 1px solid var(--border);
     }
+    
     .no-image {
-      width: 100%; height: 210px;
+      width: 100%; 
+      aspect-ratio: 4 / 5; /* باکس بدون عکس هم دقیقا هم‌اندازه عکس‌های دیگر است */
       background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #94a3b8; border-bottom: 1px solid var(--border);
     }
-    .no-image svg { width: 44px; height: 44px; margin-bottom: 0.5rem; opacity: 0.4; color: var(--indigo); }
-    .no-image span { font-size: 0.85rem; font-weight: 600; }
+    .no-image svg { width: 36px; height: 36px; margin-bottom: 0.5rem; opacity: 0.4; color: var(--indigo); }
+    .no-image span { font-size: 0.8rem; font-weight: 600; }
 
     .product-info { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
-    .product-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-main); }
-    .product-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; flex: 1; line-height: 1.6; }
+    .product-title { font-size: 1rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-main); }
+    .product-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem; flex: 1; line-height: 1.6; }
     
     .product-price-row {
       display: flex; justify-content: space-between; align-items: center; 
       margin-bottom: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--border);
     }
-    .product-price { font-size: 1.2rem; font-weight: 900; color: var(--coral); }
+    .product-price { font-size: 1.1rem; font-weight: 900; color: var(--coral); }
     
     .btn-order {
       display: block; width: 100%; text-align: center;
       background: linear-gradient(135deg, var(--indigo), var(--teal));
-      color: white; padding: 0.85rem; border-radius: 12px; text-decoration: none;
-      font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease;
+      color: white; padding: 0.75rem; border-radius: 12px; text-decoration: none;
+      font-weight: 700; font-size: 0.85rem; transition: all 0.2s ease;
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
     }
     .btn-order:hover { 
@@ -317,7 +318,7 @@
 
     /* ================== ریسپانسیو ================== */
     @media (max-width: 768px) {
-      .hero h1 { font-size: 2rem; }
+      .hero h1 { font-size: 1.8rem; }
       .hero { padding: 4rem 5% 3rem; }
       .features-grid { grid-template-columns: 1fr; margin-top: 1rem; }
       .features-container { margin: -1rem auto 2rem; }
@@ -326,6 +327,31 @@
       .section-header h2 { font-size: 1.3rem; }
       .logo { font-size: 1rem; }
       .btn-nav { padding: 0.55rem 1rem; font-size: 0.85rem; }
+
+      /* موبایل: دو ستونه */
+      .products-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 0.75rem; 
+      }
+      
+      /* در موبایل هم aspect-ratio رو نگه می‌داریم تا عکس‌ها متناسب با عرض کارت، دراز بمونن */
+      .product-img, .no-image { 
+        aspect-ratio: 3 / 4; /* در موبایل یکم مربعی‌تر و کوتاه‌ترش کردم که خیلی دراز نشه */
+      }
+      
+      .product-info { padding: 0.75rem; }
+      .product-title { font-size: 0.9rem; min-height: 2.5rem; }
+      .product-desc { 
+        font-size: 0.75rem; 
+        margin-bottom: 0.75rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .product-price-row { margin-bottom: 0.75rem; padding-top: 0.75rem; }
+      .product-price { font-size: 0.95rem; }
+      .btn-order { padding: 0.6rem; font-size: 0.75rem; }
     }
   </style>
 </head>
@@ -459,10 +485,10 @@
   <!-- ======================================================= -->
   <script id="products-data" type="application/json">
   [
-    {"id": 1, "name": "سفره یکبار مصرف ۱ کیلویی", "price": 180000, "desc": "سفره یکبار مصرف بهداشتی، بسته ۱ کیلویی", "image": ""},
+    {"id": 1, "name": "سفره یکبار مصرف ۱ کیلویی", "price": 180000, "desc": "سفره یکبار مصرف بهداشتی، بسته ۱ کیلویی", "image": "file_00000000dea081f4976be86584678df5.png"},
     {"id": 2, "name": "سفره یکبار مصرف ۴۰۰ گرمی", "price": 80000, "desc": "سفره یکبار مصرف بهداشتی، بسته ۴۰۰ گرمی", "image": "file_00000000c57c820ab4cbd8cf6285a662.png"},
-    {"id": 3, "name": "کیسه فریزر ۱ کیلویی", "price": 120000, "desc": "کیسه فریزر مقاوم، بسته ۱ کیلویی", "image": ""},
-    {"id": 4, "name": "کیسه فریزر نیم کیلویی", "price": 65000, "desc": "کیسه فریزر مقاوم، بسته نیم کیلویی", "image": ""},
+    {"id": 3, "name": "کیسه فریزر ۱ کیلویی", "price": 120000, "desc": "کیسه فریزر مقاوم، بسته ۱ کیلویی", "image": "file_000000009e70821099ae359df3c2aa80.png"},
+    {"id": 4, "name": "کیسه فریزر نیم کیلویی", "price": 65000, "desc": "کیسه فریزر مقاوم، بسته نیم کیلویی", "image": "file_00000000d6ac820a85c8fc9ad175c671.png"},
     {"id": 5, "name": "زعفران", "price": 250000, "desc": "زعفران خالص، بسته‌بندی بهداشتی", "image": ""},
     {"id": 6, "name": "لیوان یکبار مصرف کاغذی", "price": 90000, "desc": "لیوان کاغذی بهداشتی، بسته‌بندی", "image": ""}
   ]
