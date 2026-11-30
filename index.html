@@ -4,14 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فروشگاه محصولات پلاستیکی ابراهیمی</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* پالت رنگی غنی و مدرن */
       --indigo: #4f46e5;
       --indigo-dark: #3730a3;
       --teal: #0d9488;
@@ -20,7 +19,7 @@
       --amber: #f59e0b;
       --sky: #0ea5e9;
       --emerald: #10b981;
-      
+
       --bg-body: #f9fafb;
       --bg-card: #ffffff;
       --text-main: #111827;
@@ -28,16 +27,18 @@
       --border: #e5e7eb;
     }
 
-    * { 
-      box-sizing: border-box; 
-      margin: 0; 
-      padding: 0; 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       font-family: 'Vazirmatn', Tahoma, sans-serif;
     }
 
-    body { 
-      background-color: var(--bg-body); 
-      color: var(--text-main); 
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -52,11 +53,11 @@
       display: flex; justify-content: space-between; align-items: center;
       position: sticky; top: 0; z-index: 100;
     }
-    
-    .logo { 
-      font-size: 1.25rem; 
-      font-weight: 900; 
-      color: var(--indigo-dark); 
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
       text-decoration: none;
       display: flex; align-items: center; gap: 0.6rem;
     }
@@ -75,9 +76,9 @@
       font-weight: 700; font-size: 0.9rem; transition: all 0.2s ease;
       box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
     }
-    .btn-nav:hover { 
+    .btn-nav:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4); 
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
     }
 
     /* ================== بخش معرفی (Hero) ================== */
@@ -102,7 +103,7 @@
       background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
     }
     .hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
-    
+
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
       background: white; color: var(--indigo);
@@ -116,25 +117,26 @@
       background: var(--emerald);
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
-    
-    .hero h1 { 
-      font-size: 2.75rem; font-weight: 900; 
-      color: var(--indigo-dark); margin-bottom: 1rem; 
+
+    .hero h1 {
+      font-size: 2.75rem; font-weight: 900;
+      color: var(--indigo-dark); margin-bottom: 1rem;
       line-height: 1.3;
     }
     .hero h1 span {
       background: linear-gradient(135deg, var(--coral), var(--amber));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .hero p { 
-      font-size: 1.1rem; color: var(--text-muted); 
-      max-width: 600px; margin: 0 auto; 
+    .hero p {
+      font-size: 1.1rem; color: var(--text-muted);
+      max-width: 600px; margin: 0 auto;
     }
 
     /* ================== ویژگی‌ها ================== */
     .features-container { max-width: 1100px; margin: -2rem auto 3.5rem; padding: 0 1rem; position: relative; z-index: 10; }
     .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    
+
     .feature-card {
       background: var(--bg-card); padding: 1.5rem;
       border-radius: 18px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.06);
@@ -142,26 +144,26 @@
       border: 1px solid var(--border);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .feature-card:hover { 
+    .feature-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
     }
-    
+
     .feature-icon { padding: 0.85rem; border-radius: 14px; flex-shrink: 0; }
     .feature-icon svg { width: 24px; height: 24px; }
-    
+
     .fi-emerald { background: #d1fae5; color: var(--emerald); }
     .fi-sky { background: #dbeafe; color: var(--sky); }
     .fi-amber { background: #fef3c7; color: var(--amber); }
-    
+
     .feature-text h3 { font-size: 1rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem; }
     .feature-text p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
 
     /* ================== محصولات ================== */
     .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem 5rem; }
-    
+
     .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
-    .section-header h2 { 
+    .section-header h2 {
       font-size: 1.6rem; font-weight: 900; color: var(--indigo-dark);
       display: flex; align-items: center; gap: 0.5rem;
     }
@@ -171,14 +173,14 @@
     }
     .section-line { height: 1px; background: linear-gradient(90deg, var(--border) 0%, transparent 100%); flex: 1; }
 
-    .products-grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
-      gap: 1.5rem; 
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
     }
-    
-    .product-card { 
-      background: var(--bg-card); 
+
+    .product-card {
+      background: var(--bg-card);
       border-radius: 18px; border: 1px solid var(--border);
       overflow: hidden; transition: all 0.3s ease;
       display: flex; flex-direction: column;
@@ -189,25 +191,25 @@
       background: linear-gradient(90deg, var(--indigo), var(--teal), var(--amber));
       opacity: 0; transition: opacity 0.3s ease; z-index: 2;
     }
-    .product-card:hover { 
-      transform: translateY(-6px); 
-      box-shadow: 0 25px 40px -10px rgba(79, 70, 229, 0.15); 
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px -10px rgba(79, 70, 229, 0.15);
       border-color: #c7d2fe;
     }
     .product-card:hover::before { opacity: 1; }
-    
-    /* 👇 تغییر اصلی: عکس‌ها طولی (دراز) می‌شوند 👇 */
+
     .product-img {
-      width: 100%; 
-      aspect-ratio: 4 / 5; /* نسبت ۴ به ۵ یعنی عکس درازتر از عرضش است */
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
-      background-color: #f3f4f6; 
+      background-color: #f3f4f6;
       border-bottom: 1px solid var(--border);
     }
-    
+
     .no-image {
-      width: 100%; 
-      aspect-ratio: 4 / 5; /* باکس بدون عکس هم دقیقا هم‌اندازه عکس‌های دیگر است */
+      width: 100%;
+      aspect-ratio: 4 / 5;
       background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #94a3b8; border-bottom: 1px solid var(--border);
@@ -218,13 +220,14 @@
     .product-info { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
     .product-title { font-size: 1rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-main); }
     .product-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem; flex: 1; line-height: 1.6; }
-    
+
     .product-price-row {
-      display: flex; justify-content: space-between; align-items: center; 
+      display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--border);
     }
     .product-price { font-size: 1.1rem; font-weight: 900; color: var(--coral); }
-    
+    .product-price.ask { font-size: 0.95rem; color: var(--indigo); }
+
     .btn-order {
       display: block; width: 100%; text-align: center;
       background: linear-gradient(135deg, var(--indigo), var(--teal));
@@ -232,8 +235,8 @@
       font-weight: 700; font-size: 0.85rem; transition: all 0.2s ease;
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
     }
-    .btn-order:hover { 
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35); 
+    .btn-order:hover {
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
       transform: translateY(-2px);
     }
 
@@ -242,6 +245,7 @@
       background: linear-gradient(135deg, #1e1b4b 0%, #0f766e 100%);
       color: white; padding: 5rem 5%;
       position: relative; overflow: hidden;
+      scroll-margin-top: 80px;
     }
     .contact-section::before {
       content: ''; position: absolute; top: -50px; right: -50px;
@@ -253,31 +257,32 @@
       width: 250px; height: 250px; border-radius: 50%;
       background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
     }
-    .contact-inner { 
-      max-width: 1000px; margin: 0 auto; 
-      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; 
+    .contact-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
       align-items: center; position: relative; z-index: 1;
     }
-    
+
     .contact-text h2 { font-size: 2rem; font-weight: 900; margin-bottom: 1rem; color: white; line-height: 1.3; }
     .contact-text h2 span {
       background: linear-gradient(135deg, #fbbf24, #f472b6);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .contact-text p { color: #c7d2fe; font-size: 1rem; line-height: 1.9; margin-bottom: 1.75rem; }
-    
+
     .contact-features { list-style: none; }
-    .contact-features li { 
-      display: flex; align-items: center; gap: 0.75rem; 
-      margin-bottom: 0.9rem; color: #e0e7ff; font-size: 0.95rem; 
+    .contact-features li {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.9rem; color: #e0e7ff; font-size: 0.95rem;
     }
-    .contact-features svg { 
+    .contact-features svg {
       color: #34d399; width: 22px; height: 22px; flex-shrink: 0;
       background: rgba(52, 211, 153, 0.15); padding: 3px; border-radius: 50%;
     }
 
     .bale-card {
-      background: rgba(255, 255, 255, 0.08); 
+      background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.15);
       padding: 2.5rem 2rem; border-radius: 24px; text-align: center;
@@ -292,7 +297,7 @@
     .bale-logo-wrap svg { width: 36px; height: 36px; color: white; }
     .bale-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; font-weight: 800; }
     .bale-card p { font-size: 0.9rem; color: #c7d2fe; margin-bottom: 1.75rem; }
-    
+
     .btn-bale {
       display: flex; align-items: center; justify-content: center; gap: 0.5rem;
       background: linear-gradient(135deg, #f59e0b, #f43f5e);
@@ -301,17 +306,17 @@
       transition: all 0.2s ease;
       box-shadow: 0 10px 25px rgba(244, 63, 94, 0.3);
     }
-    .btn-bale:hover { 
+    .btn-bale:hover {
       transform: translateY(-3px);
-      box-shadow: 0 15px 30px rgba(244, 63, 94, 0.5); 
+      box-shadow: 0 15px 30px rgba(244, 63, 94, 0.5);
     }
     .btn-bale svg { width: 20px; height: 20px; }
 
     /* ================== فوتر ================== */
-    footer { 
-      background-color: #0f172a; 
-      color: #94a3b8; text-align: center; 
-      padding: 1.75rem; font-size: 0.85rem; 
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8; text-align: center;
+      padding: 1.75rem; font-size: 0.85rem;
       border-top: 1px solid #1e293b;
     }
     footer span { color: #fbbf24; font-weight: 700; }
@@ -328,24 +333,23 @@
       .logo { font-size: 1rem; }
       .btn-nav { padding: 0.55rem 1rem; font-size: 0.85rem; }
 
-      /* موبایل: دو ستونه */
-      .products-grid { 
-        grid-template-columns: repeat(2, 1fr); 
-        gap: 0.75rem; 
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
       }
-      
-      /* در موبایل هم aspect-ratio رو نگه می‌داریم تا عکس‌ها متناسب با عرض کارت، دراز بمونن */
-      .product-img, .no-image { 
-        aspect-ratio: 3 / 4; /* در موبایل یکم مربعی‌تر و کوتاه‌ترش کردم که خیلی دراز نشه */
+
+      .product-img, .no-image {
+        aspect-ratio: 3 / 4;
       }
-      
+
       .product-info { padding: 0.75rem; }
       .product-title { font-size: 0.9rem; min-height: 2.5rem; }
-      .product-desc { 
-        font-size: 0.75rem; 
+      .product-desc {
+        font-size: 0.75rem;
         margin-bottom: 0.75rem;
         display: -webkit-box;
         -webkit-line-clamp: 2;
+        line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
@@ -460,70 +464,107 @@
         </div>
         <h3>ارتباط در بله</h3>
         <p>برای شروع گفتگو کلیک کنید</p>
-        
+
         <!-- ========================================================= -->
-        <!-- 👇 آیدی بله خود را اینجا وارد کنید 👇 -->
-        <a href="https://ble.ir/#YOUR_BALE_ID" class="btn-bale" target="_blank">
+        <!-- 👇 آیدی بله خود را جای YOUR_BALE_ID بگذارید (بدون @) 👇 -->
+        <!-- نمونه: https://ble.ir/ebrahimi_shop -->
+        <a href="https://ble.ir/YOUR_BALE_ID" class="btn-bale" target="_blank" rel="noopener noreferrer">
           ارسال پیام در بله
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
         </a>
         <!-- ========================================================= -->
-        
+
       </div>
     </div>
   </section>
 
   <!-- فوتر -->
   <footer>
-    تمامی حقوق مادی و معنوی این وب‌سایت متعلق به <span>فروشگاه محصولات پلاستیکی ابراهیمی</span> می‌باشد. © ۱۴۰۳
+    تمامی حقوق مادی و معنوی این وب‌سایت متعلق به <span>فروشگاه محصولات پلاستیکی ابراهیمی</span> می‌باشد. © <span id="year">۱۴۰۳</span>
   </footer>
 
   <!-- ======================================================= -->
-  <!-- 👇 دیتای محصولات 👇 -->
+  <!-- 👇 دیتای محصولات (باید JSON معتبر باشد) 👇 -->
   <!-- ======================================================= -->
   <script id="products-data" type="application/json">
   [
     {"id": 1, "name": "سفره یکبار مصرف ۱ کیلویی", "price": 150000, "desc": "سفره یکبار مصرف بهداشتی، بسته ۱ کیلویی", "image": "file_00000000dea081f4976be86584678df5.png"},
     {"id": 2, "name": "سفره یکبار مصرف ۴۰۰ گرمی", "price": 65000, "desc": "سفره یکبار مصرف بهداشتی، بسته ۴۰۰ گرمی", "image": "file_00000000c57c820ab4cbd8cf6285a662.png"},
     {"id": 3, "name": "کیسه فریزر ۱ کیلویی", "price": 37000, "desc": "کیسه فریزر مقاوم، بسته ۱ کیلویی", "image": "file_000000009e70821099ae359df3c2aa80.png"},
-    {"id": 4, "name": "کیسه فریزر نیم کیلویی", "price": 185000, "desc": "کیسه فریزر مقاوم، بسته نیم کیلویی", "image": "file_00000000d6ac820a85c8fc9ad175c671.png"},
-    {"id": 5, "name": "زعفران", "price": 00000, "desc": "زعفران خالص، بسته‌بندی بهداشتی", "image": "file_00000000a3588210bd3bc16c70fefff2.png"},
+    {"id": 4, "name": "کیسه فریزر نیم کیلویی", "price": 18500, "desc": "کیسه فریزر مقاوم، بسته نیم کیلویی", "image": "file_00000000d6ac820a85c8fc9ad175c671.png"},
+    {"id": 5, "name": "زعفران", "price": 0, "desc": "زعفران خالص، بسته‌بندی بهداشتی", "image": "file_00000000a3588210bd3bc16c70fefff2.png"},
     {"id": 6, "name": "لیوان یکبار مصرف کاغذی", "price": 90000, "desc": "لیوان کاغذی بهداشتی، بسته‌بندی", "image": ""}
   ]
   </script>
 
   <script>
-    const products = JSON.parse(document.getElementById("products-data").textContent);
-    const money = n => Number(n).toLocaleString("fa-IR") + " تومان";
+    /* ---------- ابزارهای کمکی ---------- */
+    const NO_IMAGE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>';
+
+    /* وقتی عکس پیدا نشد، باکس «بدون تصویر» جایش می‌نشیند */
+    function imgFallback(img) {
+      const box = document.createElement('div');
+      box.className = 'no-image';
+      box.innerHTML = NO_IMAGE_SVG + '<span>بدون تصویر</span>';
+      img.replaceWith(box);
+    }
+
+    const money = n => Number(n).toLocaleString('fa-IR') + ' تومان';
     const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    function renderProducts() {
-      const box = document.getElementById("products");
-      if (products.length === 0) return;
+    /* ---------- خواندن دیتا با محافظت در برابر خطا ---------- */
+    let products = [];
+    try {
+      products = JSON.parse(document.getElementById('products-data').textContent);
+      if (!Array.isArray(products)) products = [];
+    } catch (e) {
+      console.error('خطا در خواندن JSON محصولات:', e);
+    }
 
-      box.innerHTML = products.map(p => `
+    /* ---------- رندر محصولات ---------- */
+    function renderProducts() {
+      const box = document.getElementById('products');
+      if (!box) return;
+
+      if (products.length === 0) {
+        box.innerHTML = '<p style="color:#6b7280">در حال حاضر محصولی برای نمایش وجود ندارد.</p>';
+        return;
+      }
+
+      box.innerHTML = products.map(p => {
+        const hasImage = p.image && String(p.image).trim() !== '';
+        const priceHtml = Number(p.price) > 0
+          ? `<span class="product-price">${money(p.price)}</span>`
+          : `<span class="product-price ask">قیمت: استعلام بگیرید</span>`;
+
+        return `
         <div class="product-card">
-          ${p.image 
-            ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="product-img" />` 
-            : `<div class="no-image">
-                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                 بدون تصویر
-               </div>`}
+          ${hasImage
+            ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="product-img"
+                    loading="lazy" decoding="async" onerror="imgFallback(this)" />`
+            : `<div class="no-image">${NO_IMAGE_SVG}<span>بدون تصویر</span></div>`}
           <div class="product-info">
             <h3 class="product-title">${esc(p.name)}</h3>
-            <div class="product-desc">${esc(p.desc || "")}</div>
+            <div class="product-desc">${esc(p.desc || '')}</div>
             <div class="product-price-row">
-              <span class="product-price">${money(p.price)}</span>
+              ${priceHtml}
             </div>
             <a href="#contact" class="btn-order">ثبت سفارش / استعلام</a>
           </div>
-        </div>
-      `).join("");
+        </div>`;
+      }).join('');
     }
 
     renderProducts();
+
+    /* ---------- سال شمسی فوتر به‌صورت خودکار ---------- */
+    try {
+      const y = new Date().toLocaleDateString('fa-IR', { year: 'numeric' });
+      const el = document.getElementById('year');
+      if (el && y) el.textContent = y;
+    } catch (e) { /* نادیده بگیر */ }
   </script>
 </body>
 </html>
